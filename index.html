@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music History Museum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+ /* CSS */
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-card: #1b1b1b;
+      --gold: #d4af37;
+      --text-light: #f5f5f5;
+      --text-muted: #c2c2c2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+    }
+
+    nav a {
+      color: var(--text-light);
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      background: var(--gold);
+      color: #000;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.4);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .card h4 {
+      margin-bottom: 0.5rem;
+      color: var(--gold);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .album img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .tracklist li {
+      list-style: none;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .controls {
+      margin-top: 1.5rem;
+    }
+
+    .controls button {
+      background: none;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.5rem 1.2rem;
+      margin-right: 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .controls button:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .error {
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .error h2 {
+      font-size: 3rem;
+      color: var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid #2a2a2a;
+    }
+  </style>
+</head>
+<body>
+<!-- HTML -->
+<header>
+  <h1>Music History Museum</h1>
+  <nav>
+    <a href="#eras">Eras</a>
+    <a href="#genres">Genres</a>
+    <a href="#album">Album</a>
+  </nav>
+</header>
+
+<!-- HOME PAGE – USABILITY IMPROVEMENTS
+During prototype testing, some users were unsure where to begin. To improve this, the final Home page was simplified and made more direct. The large title explains the purpose of the site right away, and the short description gives helpful context without too much detail. The "Explore by Era" button is easy to see and placed front and center so users know exactly what to click first. These changes make the starting point clearer and reduce confusion.
+-->
+<section class="hero">
+  <div>
+    <h2>The Evolution of Music</h2>
+    <p>Explore the sounds, artists, and movements that shaped music history from the 1950s and beyond.</p>
+    <a href="#eras" class="btn">Explore by Era</a>
+  </div>
+</section>
+
+<!-- ERA SELECTION PAGE – USABILITY IMPROVEMENTS
+Usability testing showed that having too many choices can feel overwhelming. In the final design, the era cards are evenly spaced and all look the same so users quickly understand how they work. The text was shortened to make scanning easier, and hover effects were added to show that the cards are clickable. Highlighting the 1960s helps guide users without forcing their choice.
+-->
+<section id="eras">
+  <h3>Music Eras</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>1950s</h4>
+      <p>The birth of rock and roll.</p>
+    </div>
+    <div class="card">
+      <h4>1960s</h4>
+      <p>Revolution, counterculture, and new sounds.</p>
+    </div>
+    <div class="card">
+      <h4>1970s</h4>
+      <p>Experimentation and global influence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1960s GENRE PAGE – USABILITY IMPROVEMENTS
+From the prototype feedback, users wanted clearer explanations of what each genre meant. To improve this, each genre card now has a clear title and a short description. The spacing between cards helps separate the information, making it easier to read. Hover effects also help users feel confident that they can click to learn more.
+-->
+<section id="genres">
+  <h3>1960s Genres</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>British Invasion</h4>
+      <p>UK bands take over global charts.</p>
+    </div>
+    <div class="card">
+      <h4>Psychedelic Rock</h4>
+      <p>Music inspired by art and experimentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALBUM DETAILS PAGE – USABILITY IMPROVEMENTS
+Testing showed that users expected more detailed information once they selected an album. In the final version, the album's details are organized in a clean layout so everything is easy to find. The tracklist is displayed in a simple list, and the play and shuffle buttons make the page feel realistic. These changes help users understand the purpose of the page and enjoy exploring the album.
+-->
+<section id="album">
+  <h3>Abbey Road – The Beatles</h3>
+  <div class="album">
+    <img src="https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg" alt="Abbey Road Album Cover">
+    <div>
+      <p><strong>Release:</strong> 1969</p>
+      <p><strong>Genre:</strong> Rock</p>
+      <ul class="tracklist">
+        <li>Come Together</li>
+        <li>Something</li>
+        <li>Here Comes the Sun</li>
+        <li>Because</li>
+      </ul>
+      <div class="controls">
+        <button> Play</button>
+        <button> Shuffle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="error" id="load-error">
+  <h2>Something Went Wrong</h2>
+  <p>We couldn’t load this content right now. This may be due to a connection issue or an unavailable page.</p>
+  <div style="margin-top:2rem;">
+    <a href="#" class="btn">Try Again</a>
+    <a href="#eras" class="btn" style="margin-left:1rem;">Go to Eras</a>
+  </div>
+</section>
+
+<footer>
+  <p>Ak Music History Museum</p>
+</footer>
+
+</body>
+</html>
